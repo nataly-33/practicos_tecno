@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Foundation - Nataly Martinez</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/foundation-sites@6.8.1/dist/css/foundation.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="encabezado">
+        <h1>Formulario de Contacto</h1>
+        <p>Implementación con Foundation 6</p>
+        <nav class="navegacion">
+            <a href="index.html">Inicio</a>
+            <a href="bootstrap.html">Bootstrap</a>
+            <a href="foundation.html">Foundation</a>
+            <a href="material.html">Material Design</a>
+        </nav>
+    </header>
+
+    <main class="grid-container" style="max-width: 600px; margin-top: 2rem;">
+        <div class="callout shadow" style="border: none; border-radius: 8px; overflow: hidden; padding: 0;">
+            <div class="bg-primario texto-oscuro text-center" style="padding: 1rem;">
+                <h2 class="margin-0">Datos de Usuario</h2>
+            </div>
+            <div style="padding: 2rem; background-color: var(--color-blanco);">
+                <form id="formularioContacto" novalidate>
+                    
+                    <label><strong>Nombre Completo</strong>
+                        <input type="text" id="nombre" pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+" required>
+                        <span class="form-error">Ingrese un nombre válido (solo letras).</span>
+                    </label>
+
+                    <label><strong>Correo Electrónico</strong>
+                        <input type="email" id="correo" required>
+                        <span class="form-error">Ingrese un formato válido.</span>
+                    </label>
+
+                    <label><strong>Celular</strong>
+                        <input type="tel" id="celular" pattern="[6-7][0-9]{7}" placeholder="Ej: 71234567" required>
+                        <span class="form-error">8 dígitos (iniciando con 6 o 7).</span>
+                    </label>
+
+                    <label><strong>Nacimiento</strong>
+                        <input type="date" id="fecha" required>
+                        <span class="form-error">Seleccione su fecha.</span>
+                    </label>
+
+                    <label><strong>País</strong>
+                        <select id="pais" required>
+                            <option value="" disabled selected>Seleccionar...</option>
+                            <option value="AR">Argentina</option>
+                            <option value="BO">Bolivia</option>
+                            <option value="BR">Brasil</option>
+                            <option value="CL">Chile</option>
+                            <option value="CO">Colombia</option>
+                            <option value="CR">Costa Rica</option>
+                            <option value="CU">Cuba</option>
+                            <option value="EC">Ecuador</option>
+                            <option value="SV">El Salvador</option>
+                            <option value="ES">España</option>
+                            <option value="GT">Guatemala</option>
+                            <option value="HN">Honduras</option>
+                            <option value="MX">México</option>
+                            <option value="NI">Nicaragua</option>
+                            <option value="PA">Panamá</option>
+                            <option value="PY">Paraguay</option>
+                            <option value="PE">Perú</option>
+                            <option value="DO">Rep. Dominicana</option>
+                            <option value="UY">Uruguay</option>
+                            <option value="VE">Venezuela</option>
+                        </select>
+                        <span class="form-error">Seleccione un país.</span>
+                    </label>
+
+                    <label><strong>Subir Foto (JPG, PNG)</strong>
+                        <input type="file" id="foto" accept="image/jpeg, image/png" required>
+                        <span class="form-error">Archivo de imagen requerido.</span>
+                    </label>
+                    <div id="foto-preview" class="text-center"></div>
+
+                    <label><strong>Video Presentación (MP4)</strong>
+                        <input type="file" id="video" accept="video/mp4, video/webm" required>
+                        <span class="form-error">Archivo de video requerido.</span>
+                    </label>
+                    <div id="video-preview" class="text-center"></div>
+
+                    <div class="text-center acciones-formulario" style="margin-top: 1.5rem;">
+                        <button type="submit" class="button btn-primario expanded" style="margin-bottom: 0;">Enviar Formulario</button>
+                        <button type="reset" class="button btn-primario expanded" style="margin-bottom: 0;">Limpiar</button>
+                    </div>
+                </form>
+                <div id="resultadoFormulario" class="resultado-formulario" hidden></div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 2rem; margin-bottom: 2rem;">
+            <a href="https://validator.w3.org/nu/?doc=https://www.tecnoweb.org.bo/inf513/grupo05sc/PracticaU4-2SC/MartinezNataly/foundation.html" target="_blank" class="btn-primario" style="background-color: var(--color-secundario) !important;">
+                Validar Página
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        <p>Práctica U4-2 SC - Tecnología Web | Universidad Autónoma Gabriel René Moreno</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/foundation-sites@6.8.1/dist/js/foundation.min.js"></script>
+    <script src="js/validacion.js"></script>
+</body>
+</html>

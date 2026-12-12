@@ -1,0 +1,59 @@
+<div class="row" style="max-width: 650px; margin: 0 auto;">
+    <form class="col s12" action="{$ps}" method="GET">
+        <div class="card-panel white z-depth-2">
+            <h5 class="texto-rosa center-align"><b>{$titulo}</b></h5>
+            <input type="hidden" name="opcion" value="{$opcion}"> 
+            
+            <div class="row">
+                <div class="input-field col s12 m6">
+                    <input name="cod" id="cod" type="text" class="validate" required>
+                    <label for="cod">C.I.</label>
+                </div>   
+                <div class="input-field col s12 m6">
+                    <input name="pass" id="pass" type="password" class="validate" required>
+                    <label for="pass">Contraseña</label>
+                </div>
+                <div class="input-field col s12 m6">
+                    <input name="nom" id="nom" type="text" class="validate" required>
+                    <label for="nom">Nombres</label>
+                </div> 
+                <div class="input-field col s12 m6">
+                    <input name="appm" id="appm" type="text" class="validate" required>
+                    <label for="appm">Apellidos</label>
+                </div> 
+                <div class="input-field col s12 m6">
+                    <input name="prof" id="prof" type="text" class="validate" required>
+                    <label for="prof">Profesión</label>
+                </div>
+                <div class="input-field col s12 m6">
+                    <input name="email" id="email" type="email" class="validate" required>
+                    <label for="email">Correo Electrónico</label>
+                </div>
+                <div class="input-field col s12 m6">
+                    <input name="telf" id="telf" type="text" class="validate" required>
+                    <label for="telf">Teléfono</label>
+                </div>
+                <div class="input-field col s12 m6">
+                    <input name="cel" id="cel" type="text" class="validate" required>
+                    <label for="cel">Celular</label>
+                </div>
+                <div class="input-field col s12">
+                    <input name="dir" id="dir" type="text" class="validate" required>
+                    <label for="dir">Dirección</label>
+                </div>
+                <div class="input-field col s12 m6">
+                    <input name="fnac" id="fnac" type="date" class="validate" required>
+                    <label for="fnac" class="active">Fecha Nac.</label>
+                </div>
+                <div class="input-field col s12 m6">
+                    <input name="lnac" id="lnac" type="text" class="validate" required>
+                    <label for="lnac">Lugar Nac.</label>
+                </div>
+            </div>
+            <div class="center-align">
+                <button class="btn bg-rosa-oscuro" type="submit">Registrar Amigo</button>
+                <a href="gestorAdmPer.php?opcion=1104" class="btn grey">Cancelar</a>
+            </div>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,26 @@
+{extends file="layout.html"}
+
+{block name="cuerpo"}
+<div class="row" style="max-width: 500px; margin: 2rem auto;">
+    <form class="col s12 center" action="{$ps}" method="GET">
+        <div class="card-panel white z-depth-2">
+            <h4 class="texto-rosa">Ingreso al Sistema</h4>
+            <div class="row">
+                <div class="input-field col s12">
+                    <i class="material-icons prefix">person</i>
+                    <input name="user" id="user" type="text" class="validate" required>
+                    <label for="user">Usuario (C.I.)</label>
+                </div>       
+                <div class="input-field col s12">
+                    <i class="material-icons prefix">lock</i>
+                    <input name="pass" id="pass" type="password" class="validate" required>
+                    <label for="pass">Contraseña</label>
+                </div>
+            </div>
+            <button class="btn waves-effect waves-light bg-rosa-oscuro" type="submit" style="width: 100%;">
+                Ingresar <i class="material-icons right">login</i>
+            </button>
+        </div>
+    </form>
+</div>
+{/block}

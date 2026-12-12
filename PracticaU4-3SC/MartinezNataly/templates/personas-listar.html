@@ -1,0 +1,44 @@
+{extends file="layout.html"}
+
+{block name="usuario"}
+{$user}
+{/block}
+
+{block name="cuerpo"}
+<h2>{$titulo2}</h2>
+
+{if $smarty.session.nivel == 2}
+<p><a href="personas.php?opcion=1"><b>+ Registrar Nuevo Amigo</b></a></p>
+{/if}
+
+<table border="1" cellpadding="6" cellspacing="0" width="100%">
+  <tr bgcolor="#f2cdd3">
+    <td width="10%" align="center"><b>Fotografía</b></td>
+    <td width="10%"><b>C.I.</b></td>
+    <td width="28%"><b>Nombre Completo</b></td>
+    <td width="12%"><b>Teléfono</b></td>
+    <td width="12%"><b>Celular</b></td>
+    <td width="18%"><b>Correo</b></td>
+    <td width="10%" colspan="3" align="center"><b>Acciones</b></td>
+  </tr>
+  {section name=pos loop=$amigos}
+  <tr>
+    <td align="center">
+        {if $amigos[pos].per_foto|trim != "" and $amigos[pos].per_foto|trim != "default.jpg"}
+            <img src="fotos/{$amigos[pos].per_foto|trim}" width="50" height="50" style="object-fit: cover; border-radius: 50%;" alt="Foto">
+        {else}
+            <img src="fotos/default.jpg" width="50" height="50" style="object-fit: cover; border-radius: 50%;" alt="Default">
+        {/if}
+    </td>
+    <td>{$amigos[pos].per_cod|trim}</td>
+    <td>{$amigos[pos].per_appm|trim} {$amigos[pos].per_nom|trim}</td>    
+    <td>{$amigos[pos].per_telf|trim}</td>
+    <td>{$amigos[pos].per_cel|trim}</td>
+    <td>{$amigos[pos].per_email|trim}</td>
+    <td><a href="personas.php?opcion=2&per_cod={$amigos[pos].per_cod|trim}">Mostrar</a></td>
+    <td><a href="personas.php?opcion=3&per_cod={$amigos[pos].per_cod|trim}">Editar</a></td>
+    <td><a href="personas.php?opcion=4&per_cod={$amigos[pos].per_cod|trim}">Eliminar</a></td>
+  </tr>
+  {/section}
+</table>
+{/block}

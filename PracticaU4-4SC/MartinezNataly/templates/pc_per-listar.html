@@ -1,0 +1,47 @@
+<div class="card-panel white z-depth-1">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+        <h5 class="texto-rosa" style="margin: 0;"><b>{$titulo}</b></h5>
+        {if $smarty.session.nivel == 2}
+        <a href="{$gestor}?opcion={$nuevo}" class="btn bg-rosa-oscuro">
+            <i class="material-icons left">person_add</i>Nuevo Amigo
+        </a>
+        {/if}
+    </div>
+
+    <table class="highlight responsive-table">
+        <thead class="bg-rosa-claro">
+            <tr>
+                <th class="center-align">Foto</th>
+                <th>C.I.</th>
+                <th>Nombre Completo</th>
+                <th>Teléfono / Celular</th>
+                <th>Correo Electrónico</th>
+                <th class="center-align">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+        {section name=pos loop=$amigos}
+            <tr>
+                <td class="center-align">
+                    {if $amigos[pos].per_foto|trim != "" and $amigos[pos].per_foto|trim != "default.png" and $amigos[pos].per_foto|trim != "default.jpg"}
+                        <img src="fotos/{$amigos[pos].per_foto|trim}" width="50" height="50" style="object-fit: cover; border-radius: 50%;" alt="Foto">
+                    {else}
+                        <img src="fotos/default.jpg" width="50" height="50" style="object-fit: cover; border-radius: 50%;" alt="Default">
+                    {/if}
+                </td>
+                <td>{$amigos[pos].per_cod|trim}</td>
+                <td><b>{$amigos[pos].per_appm|trim} {$amigos[pos].per_nom|trim}</b></td>    
+                <td>{$amigos[pos].per_telf|trim} / {$amigos[pos].per_cel|trim}</td>
+                <td>{$amigos[pos].per_email|trim}</td>
+                <td class="center-align">
+                    <a href="{$gestor}?opcion={$mostrar}&per_cod={$amigos[pos].per_cod|trim}" class="btn-small bg-rosa-claro" title="Detalles">Detalles</a>
+                    <a href="{$gestor}?opcion={$modificar}&per_cod={$amigos[pos].per_cod|trim}" class="btn-small bg-rosa-oscuro" title="Modificar">Editar</a>
+                    {if $smarty.session.nivel == 2}
+                    <a href="{$gestor}?opcion={$eliminar}&per_cod={$amigos[pos].per_cod|trim}" class="btn-small red lighten-1" title="Eliminar">Eliminar</a>
+                    {/if}
+                </td>    
+            </tr>
+        {/section}
+        </tbody>
+    </table>
+</div>

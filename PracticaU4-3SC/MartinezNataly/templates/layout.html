@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{$titulo}</title>
+    <style type="text/css">
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fdf5f6;
+            color: #333333;
+            margin: 0;
+            padding: 0;
+        }
+        .active {
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: bold;
+        }
+        header {
+            padding: 15px;
+            color: #ffffff;
+            background-color: #d88c9a;         
+        }
+        header nav a {
+            color: #333333;
+            text-decoration: none;
+            margin-right: 15px;
+            font-weight: bold;
+            background-color: #f2cdd3;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        main {
+            padding: 20px;
+            background-color: #ffffff;
+            max-width: 900px;
+            margin: 20px auto;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        footer {
+            padding: 10px;
+            text-align: center;
+            color: #333333;
+            background-color: #f2cdd3;         
+        }       
+    </style>
+</head>
+<body>
+    <header>      
+        <nav>   
+        {section name=pos loop=$menu}          
+            <a href="{$path}{$menu[pos].url}">{$menu[pos].name}</a>
+        {/section}  
+        <span style="float:right;">Usuario: <b>{block name="usuario"}{/block}</b></span>             
+        </nav>
+    </header>
+   
+    <main>
+        {block name="cuerpo"}{/block}
+    </main>
+   
+    <footer>
+        Copyright (c) {$smarty.now|date_format:'%Y'} - Práctica U4-3 SC | Nataly Martinez
+    </footer>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Material Design - Nataly Martinez</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="encabezado">
+        <h1 style="font-size: 2.5rem; margin-top: 0;">Formulario de Contacto</h1>
+        <p>Implementación con Material Design</p>
+        <nav class="navegacion">
+            <a href="index.html">Inicio</a>
+            <a href="bootstrap.html">Bootstrap</a>
+            <a href="foundation.html">Foundation</a>
+            <a href="material.html">Material Design</a>
+        </nav>
+    </header>
+
+    <main class="container" style="max-width: 600px; margin-top: 2rem; margin-bottom: 2rem;">
+        <div class="card">
+            <div class="card-content bg-primario texto-oscuro" style="padding: 15px;">
+                <span class="card-title center-align" style="font-weight: bold; margin: 0;">Datos de Usuario</span>
+            </div>
+            <div class="card-content">
+                <form id="formularioContacto" novalidate>
+                    
+                    <div class="row">
+                        <div class="input-field col s12">
+                            <i class="material-icons prefix">person</i>
+                            <input id="nombre" type="text" pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+" required>
+                            <label for="nombre">Nombre Completo</label>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="input-field col s12">
+                            <i class="material-icons prefix">email</i>
+                            <input id="correo" type="email" required>
+                            <label for="correo">Correo Electrónico</label>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="input-field col s12">
+                            <i class="material-icons prefix">phone</i>
+                            <input id="celular" type="tel" pattern="[6-7][0-9]{7}" required>
+                            <label for="celular">Celular (8 dígitos)</label>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="input-field col s12">
+                            <i class="material-icons prefix">cake</i>
+                            <input id="fecha" type="date" required>
+                            <label for="fecha" class="active">Nacimiento</label>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="input-field col s12">
+                            <select id="pais" required>
+                                <option value="" disabled selected>Seleccione un país...</option>
+                                <option value="AR">Argentina</option>
+                                <option value="BO">Bolivia</option>
+                                <option value="BR">Brasil</option>
+                                <option value="CL">Chile</option>
+                                <option value="CO">Colombia</option>
+                                <option value="CR">Costa Rica</option>
+                                <option value="CU">Cuba</option>
+                                <option value="EC">Ecuador</option>
+                                <option value="SV">El Salvador</option>
+                                <option value="ES">España</option>
+                                <option value="GT">Guatemala</option>
+                                <option value="HN">Honduras</option>
+                                <option value="MX">México</option>
+                                <option value="NI">Nicaragua</option>
+                                <option value="PA">Panamá</option>
+                                <option value="PY">Paraguay</option>
+                                <option value="PE">Perú</option>
+                                <option value="DO">Rep. Dominicana</option>
+                                <option value="UY">Uruguay</option>
+                                <option value="VE">Venezuela</option>
+                            </select>
+                            <label>País</label>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="file-field input-field col s12">
+                            <div class="btn btn-primario" style="padding: 0 1rem;">
+                                <span><i class="material-icons left" style="margin-right: 8px;">image</i>Foto</span>
+                                <input type="file" id="foto" accept="image/jpeg, image/png" required>
+                            </div>
+                            <div class="file-path-wrapper">
+                                <input class="file-path" type="text" placeholder="Subir Foto (JPG, PNG)">
+                            </div>
+                        </div>
+                        <div id="foto-preview" class="center-align col s12"></div>
+                    </div>
+
+                    <div class="row">
+                        <div class="file-field input-field col s12">
+                            <div class="btn btn-primario" style="padding: 0 1rem;">
+                                <span><i class="material-icons left" style="margin-right: 8px;">movie</i>Video</span>
+                                <input type="file" id="video" accept="video/mp4, video/webm" required>
+                            </div>
+                            <div class="file-path-wrapper">
+                                <input class="file-path" type="text" placeholder="Video Presentación (MP4)">
+                            </div>
+                        </div>
+                        <div id="video-preview" class="center-align col s12"></div>
+                    </div>
+
+                    <div class="row center-align" style="margin-top: 1rem;">
+                        <button class="btn btn-primario" style="width: 100%;" type="submit">
+                            Enviar Formulario <i class="material-icons right">send</i>
+                        </button>
+                    </div>
+                    <div class="row center-align acciones-formulario">
+                        <button class="btn btn-primario" type="reset">
+                            Limpiar <i class="material-icons right">clear</i>
+                        </button>
+                    </div>
+                </form>
+                <div id="resultadoFormulario" class="resultado-formulario" hidden></div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="https://validator.w3.org/nu/?doc=https://www.tecnoweb.org.bo/inf513/grupo05sc/PracticaU4-2SC/MartinezNataly/material.html" target="_blank" class="btn-primario" style="background-color: var(--color-secundario) !important;">
+                Validar Página
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        <p>Práctica U4-2 SC - Tecnología Web | Universidad Autónoma Gabriel René Moreno</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var selects = document.querySelectorAll('select');
+            M.FormSelect.init(selects);
+        });
+    </script>
+    <script src="js/validacion.js"></script>
+</body>
+</html>

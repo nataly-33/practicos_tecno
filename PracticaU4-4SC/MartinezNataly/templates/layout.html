@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>{$titulo}</title>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <style>
+  {literal}
+    body {
+        background-color: #fdf5f6;
+        display: flex;
+        min-height: 100vh;
+        flex-direction: column;
+        margin: 0;
+    }
+    main {
+        flex: 1 0 auto;
+    }
+    .bg-rosa-oscuro {
+        background-color: #d88c9a !important;
+    }
+    .bg-rosa-claro {
+        background-color: #f2cdd3 !important;
+        color: #333333 !important;
+    }
+    .texto-rosa {
+        color: #d88c9a !important;
+    }
+
+    .dropdown-content {
+        z-index: 9999 !important;
+        min-width: 160px !important;
+        overflow-y: visible !important;
+    }
+    .dropdown-content li > a {
+        color: #333333 !important;
+        font-size: 14px !important;
+        padding: 12px 16px !important;
+    }
+    .dropdown-content li > a:hover {
+        background-color: #f2cdd3 !important;
+        color: #000000 !important;
+    }
+  {/literal}
+  </style>
+</head>
+<body>
+
+  <nav class="nav-extended bg-rosa-oscuro">
+    <div class="nav-wrapper container">
+      <a href="index.php" class="brand-logo" style="font-size: 1.4rem;">{$titulo}</a>
+      <a href="#" data-target="menu-responsive" class="sidenav-trigger"><i class="material-icons">menu</i></a>
+      
+      <ul class="right hide-on-med-and-down">
+      {section name=op1 loop=$menu}
+          <li>
+              <a class="dropdown-trigger" data-target="sub-{$smarty.section.op1.index}" href="#!">
+                  {$menu[op1].name}<i class="material-icons right">arrow_drop_down</i>
+              </a>
+          </li>
+      {/section}
+      </ul>
+    </div>
+    
+    {if $user != ""}
+    <div class="nav-content container hide-on-med-and-down" style="padding-bottom: 6px;">    
+       <img src="fotos/{$foto|default:'default.jpg'}" alt="Perfil" class="circle" width="30" height="30" style="vertical-align: middle; object-fit: cover; margin-right: 8px;">
+       <span class="white-text"><b>{$user}</b></span>
+       <span class="white-text right">{$email}</span>        
+    </div>
+    {/if}
+  </nav>
+
+  {section name=op1 loop=$menu}
+  <ul class="dropdown-content" id="sub-{$smarty.section.op1.index}">
+      {section name=op2 loop=$menu[op1].subMenu}
+          <li><a href="{$menu[op1].subMenu[op2].link}">{$menu[op1].subMenu[op2].name}</a></li>
+      {/section}
+  </ul>
+  {/section}
+
+  <ul class="sidenav" id="menu-responsive">
+      {section name=op1 loop=$menu}
+          <li><a class="subheader"><b>{$menu[op1].name}</b></a></li>
+          {section name=op2 loop=$menu[op1].subMenu}
+              <li><a href="{$menu[op1].subMenu[op2].link}">{$menu[op1].subMenu[op2].name}</a></li>
+          {/section}           
+      {/section}
+  </ul>
+    
+  <main class="container" style="padding-top: 15px;">
+      {block name="cuerpo"}{/block}
+  </main>
+
+  <footer class="page-footer bg-rosa-oscuro">
+      <div class="center-align" style="padding-bottom: 8px;">{$message}</div>
+      <div class="footer-copyright" style="background-color: #c47785;">
+          <div class="container">            
+              <span class="grey-text text-lighten-4 left">© 2026 UAGRM-FICCT | INF513 Tecnología Web - Nataly Martinez</span>            
+              <a class="grey-text text-lighten-4 right" href="https://www.tecnoweb.org.bo">www.tecnoweb.org.bo</a>
+          </div>
+      </div>
+  </footer>
+                 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <script>
+  {literal}
+      document.addEventListener('DOMContentLoaded', function() {
+          M.AutoInit();
+          var dropdowns = document.querySelectorAll('.dropdown-trigger');
+          M.Dropdown.init(dropdowns, {
+              hover: true,
+              coverTrigger: false,
+              constrainWidth: false
+          });
+      });
+  {/literal}
+  </script>
+</body>
+</html>

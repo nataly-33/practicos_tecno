@@ -1,0 +1,58 @@
+{extends file="layout.html"}
+
+{block name="usuario"}
+{$user}
+{/block}
+
+{block name="cuerpo"}
+<form method="post" action="{$ps}" enctype="multipart/form-data">
+    <input type="hidden" name="opcion" value="30">
+    <input type="hidden" name="cod" value="{$amigo.per_cod|trim}">
+    <input type="hidden" name="foto_actual" value="{$amigo.per_foto|trim}">
+    
+    <h2>{$titulo2}</h2>
+    <table cellpadding="5">
+        <tr>
+            <td><b>C.I. :</b></td>
+            <td>{$amigo.per_cod|trim}</td>
+        </tr>
+        <tr>
+            <td><b>Nombre :</b></td>
+            <td><input type="text" name="nom" value="{$amigo.per_nom|trim}" required></td>
+        </tr>
+        <tr>
+            <td><b>Apellidos :</b></td>
+            <td><input type="text" name="appm" value="{$amigo.per_appm|trim}" required></td>
+        </tr>
+        <tr>
+            <td><b>Teléfono :</b></td>
+            <td><input type="text" name="tel" value="{$amigo.per_telf|trim}" required></td>
+        </tr>
+        <tr>
+            <td><b>Celular :</b></td>
+            <td><input type="text" name="cel" value="{$amigo.per_cel|trim}" required></td>
+        </tr>
+        <tr>
+            <td><b>Correo Electrónico :</b></td>
+            <td><input type="email" name="email" value="{$amigo.per_email|trim}" required></td>
+        </tr>
+        <tr>
+            <td><b>Fotografía Actual :</b></td>
+            <td>
+                <img src="{$path}/fotos/{$amigo.per_foto|trim|default:'default.jpg'}" width="80" alt="Foto actual">
+            </td>
+        </tr>
+        <tr>
+            <td><b>Nueva Fotografía (JPG/PNG) :</b></td>
+            <td><input type="file" name="foto" accept="image/jpeg, image/png, image/webp"></td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <br>
+                <input type="submit" name="Submit" value="Actualizar Amigo">
+                <a href="personas.php"><input type="button" value="Cancelar"></a>
+            </td>
+        </tr>
+    </table>
+</form>
+{/block}

@@ -1,0 +1,8 @@
+# Bytecode compilado de Java
+*.class
+
+# Binarios y temporales
+*.log
+.DS_Store
+.idea/
+*.iml

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Bootstrap - Nataly Martinez</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="encabezado">
+        <h1>Formulario de Contacto</h1>
+        <p>Implementación con Bootstrap 5</p>
+        <nav class="navegacion">
+            <a href="index.html">Inicio</a>
+            <a href="bootstrap.html">Bootstrap</a>
+            <a href="foundation.html">Foundation</a>
+            <a href="material.html">Material Design</a>
+        </nav>
+    </header>
+
+    <main class="container my-5" style="max-width: 600px;">
+        <div class="card shadow-lg border-0">
+            <div class="card-header bg-primario texto-oscuro text-center py-3">
+                <h2 class="mb-0 fw-bold"><i class="bi bi-person-lines-fill me-2"></i>Datos de Usuario</h2>
+            </div>
+            <div class="card-body p-4 bg-white">
+                <form id="formularioContacto" class="needs-validation" novalidate>
+                    
+                    <div class="mb-3">
+                        <label for="nombre" class="form-label fw-bold">Nombre Completo</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-person"></i></span>
+                            <input type="text" class="form-control" id="nombre" pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+" required>
+                            <div class="invalid-feedback">Ingrese un nombre válido (solo letras).</div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="correo" class="form-label fw-bold">Correo Electrónico</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                            <input type="email" class="form-control" id="correo" required>
+                            <div class="invalid-feedback">Ingrese un formato válido (ej: correo@dominio.com).</div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="celular" class="form-label fw-bold">Celular</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-phone"></i></span>
+                            <input type="tel" class="form-control" id="celular" pattern="[6-7][0-9]{7}" placeholder="Ej: 71234567" required>
+                            <div class="invalid-feedback">8 dígitos (iniciando con 6 o 7).</div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="fecha" class="form-label fw-bold">Nacimiento</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-calendar3"></i></span>
+                            <input type="date" class="form-control" id="fecha" required>
+                            <div class="invalid-feedback">Seleccione su fecha.</div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="pais" class="form-label fw-bold">País</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-globe-americas"></i></span>
+                            <select class="form-select" id="pais" required>
+                                <option value="" selected disabled>Seleccionar...</option>
+                                <option value="AR">Argentina</option>
+                                <option value="BO">Bolivia</option>
+                                <option value="BR">Brasil</option>
+                                <option value="CL">Chile</option>
+                                <option value="CO">Colombia</option>
+                                <option value="CR">Costa Rica</option>
+                                <option value="CU">Cuba</option>
+                                <option value="EC">Ecuador</option>
+                                <option value="SV">El Salvador</option>
+                                <option value="ES">España</option>
+                                <option value="GT">Guatemala</option>
+                                <option value="HN">Honduras</option>
+                                <option value="MX">México</option>
+                                <option value="NI">Nicaragua</option>
+                                <option value="PA">Panamá</option>
+                                <option value="PY">Paraguay</option>
+                                <option value="PE">Perú</option>
+                                <option value="DO">Rep. Dominicana</option>
+                                <option value="UY">Uruguay</option>
+                                <option value="VE">Venezuela</option>
+                            </select>
+                            <div class="invalid-feedback">Seleccione un país.</div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="foto" class="form-label fw-bold">Subir Foto (JPG, PNG)</label>
+                        <input class="form-control" type="file" id="foto" accept="image/jpeg, image/png" required>
+                        <div class="invalid-feedback">Archivo de imagen requerido.</div>
+                        <div id="foto-preview" class="text-center"></div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="video" class="form-label fw-bold">Video Presentación (MP4)</label>
+                        <input class="form-control" type="file" id="video" accept="video/mp4, video/webm" required>
+                        <div class="invalid-feedback">Archivo de video requerido.</div>
+                        <div id="video-preview" class="text-center"></div>
+                    </div>
+
+                    <div class="d-grid acciones-formulario">
+                        <button type="submit" class="btn btn-primario py-2"><i class="bi bi-send me-2"></i>Enviar Formulario</button>
+                        <button type="reset" class="btn btn-primario py-2"><i class="bi bi-eraser me-2"></i>Limpiar</button>
+                    </div>
+                </form>
+                <div id="resultadoFormulario" class="resultado-formulario" hidden></div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="https://validator.w3.org/nu/?doc=https://www.tecnoweb.org.bo/inf513/grupo05sc/PracticaU4-2SC/MartinezNataly/bootstrap.html" target="_blank" class="btn-primario" style="background-color: var(--color-secundario) !important;">
+                Validar Página
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        <p>Práctica U4-2 SC - Tecnología Web | Universidad Autónoma Gabriel René Moreno</p>
+    </footer>
+
+    <script src="js/validacion.js"></script>
+</body>
+</html>

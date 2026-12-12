@@ -1,0 +1,56 @@
+<div class="row" style="max-width: 650px; margin: 0 auto;">
+    <form class="col s12" action="{$ps}" method="POST" enctype="multipart/form-data">
+        <div class="card-panel white z-depth-2">
+            <h5 class="texto-rosa center-align"><b>{$titulo}</b></h5>
+            <input type="hidden" name="opcion" value="{$opcion}">
+            <input type="hidden" name="cod" value="{$amigo.per_cod|trim}">
+            <input type="hidden" name="foto_actual" value="{$amigo.per_foto|trim}">
+
+            <div class="center-align" style="margin: 15px 0;">
+                {if $amigo.per_foto|trim != "" and $amigo.per_foto|trim != "default.png" and $amigo.per_foto|trim != "default.jpg"}
+                    <img src="fotos/{$amigo.per_foto|trim}" width="90" height="90" style="object-fit: cover; border-radius: 50%; border: 3px solid #d88c9a;" alt="Foto actual">
+                {else}
+                    <img src="fotos/default.jpg" width="90" height="90" style="object-fit: cover; border-radius: 50%; border: 3px solid #d88c9a;" alt="Foto por defecto">
+                {/if}
+                <p style="margin: 5px 0 0 0;"><b>C.I.: {$amigo.per_cod|trim}</b></p>
+            </div>
+
+            <div class="row">
+                <div class="input-field col s12 m6">
+                    <input name="nom" id="nom" type="text" value="{$amigo.per_nom|trim}" class="validate" required>
+                    <label for="nom" class="active">Nombres</label>
+                </div>
+                <div class="input-field col s12 m6">
+                    <input name="appm" id="appm" type="text" value="{$amigo.per_appm|trim}" class="validate" required>
+                    <label for="appm" class="active">Apellidos</label>
+                </div>
+                <div class="input-field col s12 m6">
+                    <input name="telf" id="telf" type="text" value="{$amigo.per_telf|trim}" class="validate" required>
+                    <label for="telf" class="active">Teléfono</label>
+                </div>
+                <div class="input-field col s12 m6">
+                    <input name="cel" id="cel" type="text" value="{$amigo.per_cel|trim}" class="validate" required>
+                    <label for="cel" class="active">Celular</label>
+                </div>
+                <div class="input-field col s12">
+                    <input name="email" id="email" type="email" value="{$amigo.per_email|trim}" class="validate" required>
+                    <label for="email" class="active">Correo Electrónico</label>
+                </div>
+                <div class="file-field input-field col s12">
+                    <div class="btn bg-rosa-oscuro">
+                        <span>Nueva Foto</span>
+                        <input type="file" name="foto" accept="image/jpeg, image/png, image/webp">
+                    </div>
+                    <div class="file-path-wrapper">
+                        <input class="file-path validate" type="text" placeholder="Seleccione una imagen (JPG, PNG, WEBP)">
+                    </div>
+                </div>
+            </div>
+
+            <div class="center-align">
+                <button class="btn bg-rosa-oscuro" type="submit">Actualizar Datos</button>
+                <a href="gestorAdmPer.php?opcion=1104" class="btn grey">Cancelar</a>
+            </div>
+        </div>
+    </form>
+</div>
